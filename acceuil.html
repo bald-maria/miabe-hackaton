@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IdentiGuinée — Identité Numérique Officielle de Guinée</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300;1,700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gn-red: #CE1126;
+      --gn-yellow: #FCD116;
+      --gn-green: #009A44;
+      --dark: #0D1410;
+      --dark2: #1A231D;
+      --dark3: #263029;
+      --light: #F4F7F5;
+      --white: #FFFFFF;
+      --accent: #009A44;
+      --accent2: #FCD116;
+      --text: #E8EDE9;
+      --text2: #A8B8AC;
+      --text3: #6A7D6E;
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      cursor: none
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gn-yellow);
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform .15s, opacity .2s;
+      mix-blend-mode: difference
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(252, 209, 22, 0.4);
+      pointer-events: none;
+      z-index: 9998;
+      transition: all .08s
+    }
+
+    /* GRAIN OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9000;
+      opacity: .6
+    }
+
+    /* ───── NAV ───── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 800;
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all .4s
+    }
+
+    nav.scrolled {
+      background: rgba(13, 20, 16, .92);
+      backdrop-filter: blur(20px);
+      padding: 14px 60px;
+      border-bottom: 1px solid rgba(255, 255, 255, .06)
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .nav-logomark {
+      width: 36px;
+      height: 36px;
+      background: var(--gn-green);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .nav-logomark svg {
+      width: 20px;
+      height: 20px
+    }
+
+    .nav-brand {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white)
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text2);
+      text-decoration: none;
+      letter-spacing: .5px;
+      transition: color .2s;
+      font-weight: 500
+    }
+
+    .nav-links a:hover {
+      color: var(--white)
+    }
+
+    .nav-cta {
+      padding: 10px 22px;
+      border-radius: 24px;
+      background: var(--gn-green);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all .2s;
+      font-family: var(--sans)
+    }
+
+    .nav-cta:hover {
+      background: #007A36;
+      transform: translateY(-1px)
+    }
+
+    /* ───── HERO ───── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      padding: 120px 60px 80px;
+      overflow: hidden
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0
+    }
+
+    .hero-geo {
+      position: absolute;
+      top: -100px;
+      right: -200px;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 154, 68, .15) 0%, transparent 70%);
+      animation: breathe 6s ease-in-out infinite
+    }
+
+    .hero-geo2 {
+      position: absolute;
+      bottom: -200px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(206, 17, 38, .08) 0%, transparent 70%);
+      animation: breathe 8s ease-in-out infinite reverse
+    }
+
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      opacity: .04;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255, 255, 255, 1) 60px, rgba(255, 255, 255, 1) 61px), repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255, 255, 255, 1) 60px, rgba(255, 255, 255, 1) 61px)
+    }
+
+    @keyframes breathe {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.08)
+      }
+    }
+
+    .flag-bar {
+      display: flex;
+      gap: 0;
+      height: 3px;
+      width: 80px;
+      margin-bottom: 40px;
+      border-radius: 2px;
+      overflow: hidden
+    }
+
+    .flag-bar span:nth-child(1) {
+      flex: 1;
+      background: var(--gn-red)
+    }
+
+    .flag-bar span:nth-child(2) {
+      flex: 1;
+      background: var(--gn-yellow)
+    }
+
+    .flag-bar span:nth-child(3) {
+      flex: 1;
+      background: var(--gn-green)
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gn-yellow);
+      font-weight: 600;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: reveal .8s .3s ease forwards
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 1.05;
+      font-weight: 900;
+      margin-bottom: 24px;
+      max-width: 800px;
+      opacity: 0;
+      animation: reveal .9s .5s ease forwards
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gn-yellow)
+    }
+
+    .hero-title .line-green {
+      color: var(--gn-green)
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--text2);
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+      font-weight: 300;
+      opacity: 0;
+      animation: reveal .9s .7s ease forwards
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      opacity: 0;
+      animation: reveal .9s .9s ease forwards
+    }
+
+    .btn-hero {
+      padding: 16px 32px;
+      border-radius: 32px;
+      background: var(--gn-green);
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all .25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: none
+    }
+
+    .btn-hero:hover {
+      background: #007A36;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0, 154, 68, .35)
+    }
+
+    .btn-outline {
+      padding: 16px 32px;
+      border-radius: 32px;
+      border: 1.5px solid rgba(255, 255, 255, .15);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all .25s;
+      cursor: none
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(255, 255, 255, .4);
+      background: rgba(255, 255, 255, .05)
+    }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 60px;
+      right: 60px;
+      display: flex;
+      gap: 40px;
+      opacity: 0;
+      animation: reveal 1s 1.2s ease forwards
+    }
+
+    .stat-item {
+      text-align: right
+    }
+
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--white)
+    }
+
+    .stat-num span {
+      font-size: 22px;
+      color: var(--gn-yellow)
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(24px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* ───── SECTION COMMUNES ───── */
+    .section {
+      padding: 100px 60px
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gn-green);
+      font-weight: 600;
+      margin-bottom: 16px
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 20px
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gn-yellow)
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--text2);
+      max-width: 520px;
+      line-height: 1.7;
+      font-weight: 300
+    }
+
+    /* ───── RÉALITÉS ───── */
+    .realites {
+      background: var(--dark2);
+      position: relative;
+      overflow: hidden
+    }
+
+    .realites-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start
+    }
+
+    .realites-left {
+      position: sticky;
+      top: 120px
+    }
+
+    .realites-right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px
+    }
+
+    .fact-card {
+      background: var(--dark3);
+      border-radius: 20px;
+      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, .06);
+      transition: all .35s;
+      position: relative;
+      overflow: hidden;
+      transform: translateY(30px);
+      opacity: 0
+    }
+
+    .fact-card.visible {
+      transform: translateY(0);
+      opacity: 1
+    }
+
+    .fact-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      border-radius: 4px 0 0 4px
+    }
+
+    .fact-card.red::before {
+      background: var(--gn-red)
+    }
+
+    .fact-card.yellow::before {
+      background: var(--gn-yellow)
+    }
+
+    .fact-card.green::before {
+      background: var(--gn-green)
+    }
+
+    .fact-card:hover {
+      border-color: rgba(255, 255, 255, .15);
+      transform: translateX(6px) !important
+    }
+
+    .fact-number {
+      font-family: var(--serif);
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 8px
+    }
+
+    .fact-card.red .fact-number {
+      color: var(--gn-red)
+    }
+
+    .fact-card.yellow .fact-number {
+      color: var(--gn-yellow)
+    }
+
+    .fact-card.green .fact-number {
+      color: var(--gn-green)
+    }
+
+    .fact-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--white)
+    }
+
+    .fact-desc {
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.6
+    }
+
+    /* ───── TRANSFORMATION ───── */
+    .transfo {
+      background: var(--dark)
+    }
+
+    .transfo-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 32px;
+      align-items: center;
+      margin-top: 60px
+    }
+
+    .transfo-col {
+      background: var(--dark2);
+      border-radius: 24px;
+      padding: 36px;
+      border: 1px solid rgba(255, 255, 255, .06)
+    }
+
+    .transfo-col.before {
+      border-top: 3px solid var(--gn-red);
+      transform: translateX(-40px);
+      opacity: 0;
+      transition: all .6s
+    }
+
+    .transfo-col.after {
+      border-top: 3px solid var(--gn-green);
+      transform: translateX(40px);
+      opacity: 0;
+      transition: all .6s .15s
+    }
+
+    .transfo-col.visible {
+      transform: translateX(0);
+      opacity: 1
+    }
+
+    .transfo-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    .transfo-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px
+    }
+
+    .tag-before {
+      background: rgba(206, 17, 38, .15);
+      color: var(--gn-red)
+    }
+
+    .tag-after {
+      background: rgba(0, 154, 68, .15);
+      color: var(--gn-green)
+    }
+
+    .transfo-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 16px
+    }
+
+    .transfo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 15px
+    }
+
+    .icon-bad {
+      background: rgba(206, 17, 38, .1)
+    }
+
+    .icon-good {
+      background: rgba(0, 154, 68, .1)
+    }
+
+    .transfo-text {
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.5
+    }
+
+    .transfo-text strong {
+      color: var(--white);
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px
+    }
+
+    .transfo-arrow {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gn-green), var(--gn-yellow));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      animation: arrowPulse 2s infinite
+    }
+
+    @keyframes arrowPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(0, 154, 68, .4)
+      }
+
+      50% {
+        box-shadow: 0 0 0 16px rgba(0, 154, 68, 0)
+      }
+    }
+
+    /* ───── SOLUTION / COMMENT ─────*/
+    .comment {
+      background: var(--dark2)
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 60px
+    }
+
+    .step-card {
+      background: var(--dark3);
+      border-radius: 20px;
+      padding: 28px 24px;
+      border: 1px solid rgba(255, 255, 255, .06);
+      position: relative;
+      transform: translateY(40px);
+      opacity: 0;
+      transition: all .5s
+    }
+
+    .step-card.visible {
+      transform: translateY(0);
+      opacity: 1
+    }
+
+    .step-num {
+      font-family: var(--serif);
+      font-size: 56px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, .06);
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      line-height: 1
+    }
+
+    .step-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px
+    }
+
+    .step-icon-1 {
+      background: rgba(252, 209, 22, .12)
+    }
+
+    .step-icon-2 {
+      background: rgba(0, 154, 68, .12)
+    }
+
+    .step-icon-3 {
+      background: rgba(206, 17, 38, .12)
+    }
+
+    .step-icon-4 {
+      background: rgba(0, 100, 200, .12)
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 8px
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.6
+    }
+
+    .step-connector {
+      position: absolute;
+      top: 52px;
+      right: -12px;
+      width: 24px;
+      height: 2px;
+      background: rgba(255, 255, 255, .1);
+      z-index: 1
+    }
+
+    /* ───── BLOCKCHAIN ───── */
+    .blockchain {
+      background: var(--dark);
+      position: relative;
+      overflow: hidden
+    }
+
+    .blockchain-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center
+    }
+
+    .chain-visual {
+      position: relative;
+      height: 360px
+    }
+
+    .chain-block {
+      position: absolute;
+      background: var(--dark2);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      width: 200px
+    }
+
+    .chain-block.b1 {
+      top: 0;
+      left: 0;
+      border-top: 2px solid var(--gn-green);
+      animation: float1 4s ease-in-out infinite
+    }
+
+    .chain-block.b2 {
+      top: 80px;
+      left: 160px;
+      border-top: 2px solid var(--gn-yellow);
+      animation: float1 4s ease-in-out infinite .8s
+    }
+
+    .chain-block.b3 {
+      top: 200px;
+      left: 40px;
+      border-top: 2px solid var(--gn-red);
+      animation: float1 4s ease-in-out infinite 1.6s
+    }
+
+    @keyframes float1 {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-8px)
+      }
+    }
+
+    .chain-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 8px
+    }
+
+    .chain-hash {
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--gn-green);
+      word-break: break-all;
+      line-height: 1.4
+    }
+
+    .chain-data {
+      font-size: 12px;
+      color: var(--text2);
+      margin-top: 8px
+    }
+
+    .chain-link {
+      position: absolute;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gn-green), transparent);
+      left: 100px
+    }
+
+    .chain-link.l1 {
+      height: 80px;
+      top: 56px
+    }
+
+    .chain-link.l2 {
+      height: 120px;
+      top: 136px;
+      left: 260px
+    }
+
+    /* ───── STATS ───── */
+    .stats-section {
+      background: linear-gradient(135deg, var(--dark2) 0%, var(--dark) 100%)
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+      border-radius: 24px;
+      overflow: hidden
+    }
+
+    .stat-box {
+      background: var(--dark2);
+      padding: 40px;
+      text-align: center;
+      transition: background .3s
+    }
+
+    .stat-box:hover {
+      background: var(--dark3)
+    }
+
+    .stat-big {
+      font-family: var(--serif);
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 10px
+    }
+
+    .stat-big .accent {
+      color: var(--gn-yellow)
+    }
+
+    .stat-desc {
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.5;
+      max-width: 200px;
+      margin: 0 auto
+    }
+
+    /* ───── CTA ───── */
+    .cta-section {
+      background: var(--dark);
+      padding: 120px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden
+    }
+
+    .cta-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(0, 154, 68, .12) 0%, transparent 70%);
+      pointer-events: none
+    }
+
+    .cta-title {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto
+    }
+
+    .cta-sub {
+      font-size: 17px;
+      color: var(--text2);
+      max-width: 480px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+      font-weight: 300
+    }
+
+    .cta-badges {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px
+    }
+
+    .badge {
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .5px
+    }
+
+    .badge-green {
+      background: rgba(0, 154, 68, .15);
+      color: var(--gn-green);
+      border: 1px solid rgba(0, 154, 68, .3)
+    }
+
+    .badge-yellow {
+      background: rgba(252, 209, 22, .1);
+      color: var(--gn-yellow);
+      border: 1px solid rgba(252, 209, 22, .25)
+    }
+
+    .badge-red {
+      background: rgba(206, 17, 38, .1);
+      color: #ff6b7a;
+      border: 1px solid rgba(206, 17, 38, .25)
+    }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: var(--dark2);
+      padding: 48px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, .06)
+    }
+
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white)
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: var(--text3)
+    }
+
+    .footer-flag {
+      display: flex;
+      gap: 0;
+      height: 4px;
+      width: 60px;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 4px
+    }
+
+    .footer-flag span:nth-child(1) {
+      flex: 1;
+      background: var(--gn-red)
+    }
+
+    .footer-flag span:nth-child(2) {
+      flex: 1;
+      background: var(--gn-yellow)
+    }
+
+    .footer-flag span:nth-child(3) {
+      flex: 1;
+      background: var(--gn-green)
+    }
+
+    .footer-right {
+      font-size: 13px;
+      color: var(--text3);
+      text-align: right
+    }
+
+    .footer-right strong {
+      color: var(--text2);
+      display: block;
+      margin-bottom: 4px
+    }
+
+    /* ───── RESPONSIVE ───── */
+    @media(max-width:900px) {
+      nav {
+        padding: 16px 24px
+      }
+
+      .nav-links {
+        display: none
+      }
+
+      .hero {
+        padding: 100px 24px 60px
+      }
+
+      .hero-stats {
+        position: static;
+        margin-top: 48px;
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start
+      }
+
+      .section {
+        padding: 60px 24px
+      }
+
+      .realites-inner {
+        grid-template-columns: 1fr;
+        gap: 40px
+      }
+
+      .realites-left {
+        position: static
+      }
+
+      .transfo-grid {
+        grid-template-columns: 1fr;
+        gap: 20px
+      }
+
+      .transfo-arrow {
+        display: none
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .blockchain-inner {
+        grid-template-columns: 1fr;
+        gap: 40px
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+        padding: 40px 24px
+      }
+
+      .footer-right {
+        text-align: center
+      }
+    }
+
+    @media(max-width:600px) {
+      .hero-title {
+        font-size: 2.4rem
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ─── NAV ─── -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <!-- Insérez votre propre logo ici 
+      <img src="logo.jpeg" alt="Logo IdentiGuinée" style="height: 36px; width: auto; object-fit: contain;">-->
+      <span class="nav-brand">IdentiGuinée</span>
+    </div>
+    <div class="nav-links">
+      <a href="#probleme">Le problème</a>
+      <a href="#solution">La solution</a>
+      <a href="#comment">Comment ça marche</a>
+      <a href="#blockchain">NaissanceChain</a>
+    </div>
+    <a href="#cta" class="nav-cta">Demander ma carte →</a>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="hero-bg"
+      style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; opacity: 0.15;">
+    </div>
+    <div style="position:relative;z-index:1">
+      <h1 class="hero-title">
+        Votre identité.<br>
+        <em>Sans corruption.</em><br>
+        <span class="line-green">Sans file d'attente.</span>
+      </h1>
+      <p class="hero-sub">En Guinée, obtenir une carte d'identité prend jusqu'à 3 mois et des citoyens subissent des coûts informels.
+        Iden­tiGuinée automatise tout via NaissanceChain, en supprimant les intermédiaires et les coûts non officiels.</p>
+      <div class="hero-actions">
+        <a href="#cta" class="btn-hero">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M7 9h4M7 13h8" />
+          </svg>
+          Faire ma demande
+        </a>
+        <a href="#comment" class="btn-outline">Comment ça marche</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">150<span>/180</span></div>
+        <div class="stat-label">Indice corruption (TI 2023)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">70<span>%</span></div>
+        <div class="stat-label">Citoyens payent un intermédiaire</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2<span>min</span></div>
+        <div class="stat-label">Vérification avec IdentiGuinée</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── RÉALITÉS ─── -->
+  <section class="section realites" id="probleme">
+    <div class="realites-inner">
+      <div class="realites-left">
+        <div class="section-label">La réalité guinéenne</div>
+        <h2 class="section-title">Un droit fondamental<br>devenu <em>parcours du combattant</em></h2>
+        <p class="section-sub">Des données officielles de Transparency International et du gouvernement guinéen révèlent
+          une situation inacceptable pour les plus vulnérables.</p>
+        <div
+          style="margin-top:32px;padding:20px;background:var(--dark3);border-radius:16px;border:1px solid rgba(255,255,255,.06)">
+          <div style="font-size:12px;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px">
+            Source</div>
+          <div style="font-size:14px;color:var(--text2);line-height:1.6">Transparency International Guinée, 2022 ·
+            Ministère de l'Administration du Territoire</div>
+        </div>
+      </div>
+      <div class="realites-right">
+        <div class="fact-card red">
+          <div class="fact-number">60–70%</div>
+          <div class="fact-title">des citoyens subissent des coûts informels</div>
+          <div class="fact-desc">Lors d'une simple démarche d'état civil. Les plus pauvres sont les plus touchés — ceux
+            qui peuvent le moins se le permettre.</div>
+        </div>
+        <div class="fact-card yellow">
+          <div class="fact-number">500K GNF</div>
+          <div class="fact-title">le prix d'un faux passeport</div>
+          <div class="fact-desc">Sur le marché informel. L'absence de système fiable pousse les citoyens vers des
+            circuits illégaux qui facilitent la fraude électorale.</div>
+        </div>
+        <div class="fact-card" style="--border-color:var(--text3)">
+          <div class="fact-number" style="color:var(--text2)">25%</div>
+          <div class="fact-title">seulement des communes ont un système informatisé</div>
+          <div class="fact-desc">Les actes de naissance sont sur papier, perdus, illisibles. Moins de 25% des communes
+            guinéennes disposent d'un registre civil numérique.</div>
+        </div>
+        <div class="fact-card green">
+          <div class="fact-number">3 mois</div>
+          <div class="fact-title">d'attente en moyenne</div>
+          <div class="fact-desc">Pour obtenir un document d'identité officiel. Des déplacements multiples, des documents
+            perdus, des agents corrompus à chaque étape.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TRANSFORMATION ─── -->
+  <section class="section transfo" id="solution">
+    <div class="section-label">Avant / Après</div>
+    <h2 class="section-title">De l'opacité à la <em>transparence totale</em></h2>
+    <div class="transfo-grid">
+      <div class="transfo-col before">
+        <div class="transfo-header">
+          <span class="transfo-tag tag-before">AVANT — Système actuel</span>
+        </div>
+        <div class="transfo-item">
+          <div class="transfo-icon icon-bad"></div>
+          <div class="transfo-text"><strong>Intermédiaires humains</strong>Agents corrompus à chaque étape, paiements
+            informels obligatoires</div>
+        </div>
+        <div class="transfo-item">
+          <div class="transfo-icon icon-bad"></div>
+          <div class="transfo-text"><strong>2 à 3 mois d'attente</strong>Déplacements multiples, files d'attente, perte
+            de journées de travail</div>
+        </div>
+        <div class="transfo-item">
+          <div class="transfo-icon icon-bad"></div>
+          <div class="transfo-text"><strong>Registres papier non fiables</strong>Documents perdus, falsifiés,
+            illisibles. Fraude facilitée</div>
+        </div>
+        <div class="transfo-item">
+          <div class="transfo-icon icon-bad"></div>
+          <div class="transfo-text"><strong>Coûts non officiels élevés</strong>Jusqu'à 500 000 GNF en frais informels cumulés
+            </div>
+        </div>
+      </div>
+      <div class="transfo-arrow">→</div>
+      <div class="transfo-col after">
+        <div class="transfo-header">
+          <span class="transfo-tag tag-after">APRÈS — IdentiGuinée</span>
+        </div>
+        <div class="transfo-item">
+          <div class="transfo-icon icon-good"></div>
+          <div class="transfo-text"><strong>Blockchain NaissanceChain</strong>Smart contracts — zéro intermédiaire
+            humain discréditionnaire</div>
+        </div>
+        <div class="transfo-item">
+          <div class="transfo-icon icon-good"></div>
+          <div class="transfo-text"><strong>2 minutes de vérification</strong>Demande en ligne, document certifié
+            automatiquement</div>
+        </div>
+        <div class="transfo-item">
+          <div class="transfo-icon icon-good"></div>
+          <div class="transfo-text"><strong>Registre immuable et auditable</strong>Chaque demande est tracée. La
+            falsification devient impossible</div>
+        </div>
+        <div class="transfo-item">
+          <div class="transfo-icon icon-good"></div>
+          <div class="transfo-text"><strong>Accessible à tous</strong>Fonctionne en zone à faible connectivité</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── COMMENT ─── -->
+  <section class="section comment" id="comment">
+    <div class="section-label">Le parcours citoyen</div>
+    <h2 class="section-title">4 étapes. <em>2 minutes.</em><br>Zéro corruption possible.</h2>
+    <div class="steps-grid">
+      <div class="step-card" style="transition-delay:.0s">
+        <div class="step-num">01</div>
+        <div class="step-icon step-icon-1"></div>
+        <div class="step-title">Remplir le formulaire</div>
+        <div class="step-desc">Nom, date de naissance, numéro d'acte de naissance. Pas besoin d'email ni de compte
+          préalable.</div>
+      </div>
+      <div class="step-card" style="transition-delay:.12s">
+        <div class="step-num">02</div>
+        <div class="step-icon step-icon-2"></div>
+        <div class="step-title">Vérification NaissanceChain</div>
+        <div class="step-desc">Le numéro d'acte est croisé avec NaissanceChain — le registre blockchain officiel.
+          Automatique, infalsifiable.</div>
+      </div>
+      <div class="step-card" style="transition-delay:.24s">
+        <div class="step-num">03</div>
+        <div class="step-icon step-icon-3"></div>
+        <div class="step-title">Enrôlement biométrique</div>
+        <div class="step-desc">Un seul déplacement au centre le plus proche. Empreintes et photo. Obligatoire une fois —
+          pour toujours.</div>
+      </div>
+      <div class="step-card" style="transition-delay:.36s">
+        <div class="step-num">04</div>
+        <div class="step-icon step-icon-4"></div>
+        <div class="step-title">Carte certifiée avec QR</div>
+        <div class="step-desc">Document numérique avec QR code vérifiable par n'importe quel employeur, hôpital ou
+          administration.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── BLOCKCHAIN ─── -->
+  <section class="section blockchain" id="blockchain">
+    <div class="blockchain-inner">
+      <div>
+        <div class="section-label">Technologie</div>
+        <h2 class="section-title">Alimenté par<br><em>NaissanceChain</em></h2>
+        <p class="section-sub" style="margin-bottom:32px">NaissanceChain est le registre des naissances sur blockchain
+          développé pour la Guinée. IdentiGuinée s'y connecte directement : pas de doublon, pas de falsification
+          possible.</p>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--gn-green);flex-shrink:0"></div>
+            <span style="font-size:14px;color:var(--text2)">Chaque demande est un smart contract auditable</span>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--gn-yellow);flex-shrink:0"></div>
+            <span style="font-size:14px;color:var(--text2)">Signature cryptographique sur chaque document délivré</span>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--gn-red);flex-shrink:0"></div>
+            <span style="font-size:14px;color:var(--text2)">Vérification tiers en 3 secondes par QR code — sans
+              app</span>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--text3);flex-shrink:0"></div>
+            <span style="font-size:14px;color:var(--text2)">Zéro rôle discrétionnaire pour l'agent — le système
+              décide</span>
+          </div>
+        </div>
+      </div>
+      <div class="chain-visual">
+        <div class="chain-block b1">
+          <div class="chain-label">Bloc #4821</div>
+          <div class="chain-hash">0x9f3a...d47c</div>
+          <div class="chain-data">Mamadou D. · Né 14/03/1995 · Conakry</div>
+        </div>
+        <div class="chain-link l1"></div>
+        <div class="chain-block b2">
+          <div class="chain-label">Bloc #4822</div>
+          <div class="chain-hash">0xa12e...8b91</div>
+          <div class="chain-data">CNI GN-2026-00847 · Émise · Validée</div>
+        </div>
+        <div class="chain-link l2"></div>
+        <div class="chain-block b3">
+          <div class="chain-label">Bloc #4823</div>
+          <div class="chain-hash">0xf88c...2e04</div>
+          <div class="chain-data">QR vérifié · MATAM Employeur · ✓</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CHIFFRES ─── -->
+  <section class="section stats-section">
+    <div style="text-align:center;margin-bottom:0">
+      <div class="section-label" style="text-align:center">Impact attendu</div>
+      <h2 class="section-title" style="text-align:center;margin:0 auto 0">Ce que <em>IdentiGuinée</em> peut changer</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-big">0<span class="accent"> pot-de-vin</span></div>
+        <div class="stat-desc">Aucun intermédiaire humain dans le processus de vérification et de délivrance</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-big">2<span class="accent">min</span></div>
+        <div class="stat-desc">Contre 3 mois en moyenne. De la demande à la confirmation numérique</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-big">13<span class="accent">M</span></div>
+        <div class="stat-desc">Citoyens guinéens qui pourront accéder à leur identité légale sans corruption</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ─── -->
+  <section class="section cta-section" id="cta"
+    style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; position: relative;">
+    <div style="position:absolute; inset:0; background:var(--dark); opacity:0.85; z-index:0;"></div>
+    <div class="cta-glow"></div>
+    <div style="position:relative;z-index:1">
+      <div class="section-label" style="text-align:center">Rejoignez le mouvement</div>
+      <h2 class="cta-title">L'identité est un droit.<br><em>Pas un privilège.</em></h2>
+      <p class="cta-sub">IdentiGuinée rend ce droit accessible à chaque citoyen guinéen — quelle que soit sa région, son
+        niveau de revenus ou sa connectivité.</p>
+      <a href="#" class="btn-hero" style="margin:0 auto;display:inline-flex">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M7 9h4M7 13h8" />
+        </svg>
+        Faire ma demande maintenant
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer style="display: flex; justify-content: center; align-items: center;">
+    <p style="font-size: 14px; color: var(--text3);">© 2026 IdentiGuinée tous droits réservés</p>
+  </footer>
+
+  <script>
+    // CURSOR
+    const cur = document.getElementById('cursor'), ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx - 6 + 'px'; cur.style.top = my - 6 + 'px' });
+    setInterval(() => { rx += (mx - rx) * .12; ry += (my - ry) * .12; ring.style.left = rx - 18 + 'px'; ring.style.top = ry - 18 + 'px' }, 16);
+    document.querySelectorAll('a,button,.step-card,.fact-card').forEach(el => {
+      el.addEventListener('mouseenter', () => { cur.style.transform = 'scale(2)'; ring.style.transform = 'scale(1.5)' });
+      el.addEventListener('mouseleave', () => { cur.style.transform = 'scale(1)'; ring.style.transform = 'scale(1)' });
+    });
+
+    // NAV SCROLL
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // INTERSECTION OBSERVER
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible') });
+    }, { threshold: .15 });
+    document.querySelectorAll('.fact-card,.step-card,.transfo-col').forEach(el => obs.observe(el));
+  </script>
+</body>
+
+</html>
